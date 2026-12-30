@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;background:transparent;overflow:hidden}#msg{position:fixed;top:0;color:#fff;background:#000a;font:12px sans-serif}</style>
+<div id="msg">Carregando…</div>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+"@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.0/lib/three-vrm.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {VRMLoaderPlugin, VRMUtils} from '@pixiv/three-vrm';
+
+const msg = document.getElementById('msg');
+const renderer = new THREE.WebGLRenderer({alpha: true, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(20, innerWidth / innerHeight, 0.1, 50);
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(0, 1, 2);
+scene.add(light, new THREE.AmbientLight(0xffffff, 1));
+
+const loader = new GLTFLoader();
+loader.register(p => new VRMLoaderPlugin(p));
+loader.load('katsumi.vrm', gltf => {
+  const vrm = gltf.userData.vrm;
+  VRMUtils.rotateVRM0(vrm);
+  const s = vrm.meta.metaVersion === '0' ? -1 : 1;
+  vrm.humanoid.getNormalizedBoneNode('leftUpperArm').rotation.z = -1.25 * s;
+  vrm.humanoid.getNormalizedBoneNode('rightUpperArm').rotation.z = 1.25 * s;
+  vrm.scene.traverse(o => o.frustumCulled = false);
+  scene.add(vrm.scene);
+  const box = new THREE.Box3().setFromObject(vrm.scene);
+  const h = box.max.y - box.min.y, mid = box.min.y + h / 2;
+  camera.position.set(0, mid, h * 3.1);
+  camera.lookAt(0, mid, 0);
+  msg.remove();
+
+  const clock = new THREE.Clock();
+  let t = 0;
+  setInterval(() => {
+    const dt = clock.getDelta();
+    t += dt;
+    vrm.humanoid.getNormalizedBoneNode('chest')?.rotation.set(Math.sin(t * 1.5) * 0.02, 0, 0);
+    vrm.expressionManager?.setValue('blink', t % 4 < 0.12 ? 1 : 0);
+    vrm.update(dt);
+    renderer.render(scene, camera);
+  }, 33);
+}, undefined, e => msg.textContent = 'Erro: ' + e.message);
+</script>
