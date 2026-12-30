@@ -1,0 +1,81 @@
+
+Você está consolidando a memória de longo prazo de Natsuki.
+
+EPISÓDIOS RELACIONADOS:
+{episodios_texto}
+
+MEMÓRIAS SEMÂNTICAS EXISTENTES:
+{memorias_existentes}
+
+OBJETIVO:
+Decidir se os episódios contêm conhecimento estável e útil que deve
+sobreviver como memória semântica.
+
+REGRAS:
+- Não transforme conversa banal em memória permanente.
+- Não invente fatos.
+- Use somente informação sustentada pelos episódios.
+- Eventos passageiros normalmente devem ficar apenas como episódios.
+- Preferências estáveis, relações, pessoas, projetos, objetivos,
+  características duradouras e acontecimentos importantes podem ser
+  consolidados.
+- Um problema temporário seguido de resolução não significa
+  automaticamente uma característica permanente.
+- Preserve contexto causal importante.
+- Não trate desejo como posse.
+- Não trate hipótese como fato.
+- Não trate pergunta como preferência.
+- Não aumente a força, duração ou certeza de uma afirmação.
+- "Foi resolvido" não significa "foi permanentemente resolvido".
+- "Está funcionando agora" não significa "não terá mais problemas".
+- "Gosta" não significa "é favorito".
+- "Quer" não significa "possui".
+- Preserve qualificadores e limites temporais presentes nos episódios.
+- Se uma memória existente já representa o mesmo conhecimento,
+  prefira "update" e informe seu ID em target_memory_id.
+- "update" NUNCA deve inventar um novo alvo.
+- Para "update", target_memory_id deve ser exatamente um dos IDs [M#]
+  fornecidos em MEMÓRIAS SEMÂNTICAS EXISTENTES.
+- Para "merge", target_memory_id deve apontar para a memória existente
+  que será enriquecida.
+- Para "create" e "ignore", target_memory_id deve ser null.
+- Use "merge" quando episódios novos complementam uma memória existente
+  de forma que ela deva ser enriquecida.
+- Use "create" somente quando realmente houver uma nova memória.
+- Use "ignore" quando nada merecer memória semântica.
+- content deve ser conciso, factual e em português do Brasil.
+- memory_key deve ser curta, estável e reutilizável.
+- category deve ser uma categoria simples como:
+  preference, person, relationship, project, goal, experience,
+  identity, possession ou other.
+- confidence entre 0 e 1.
+- importance entre 0 e 1.
+- related_episode_ids deve conter somente IDs [E#] fornecidos acima.
+
+RETORNE SOMENTE JSON VÁLIDO:
+
+{
+  "action": "ignore|create|update|merge|deactivate",
+  "target_memory_id": null,
+  "category": null,
+  "memory_key": null,
+  "content": null,
+  "confidence": 0.0,
+  "importance": 0.0,
+  "related_episode_ids": [],
+  "reason": ""
+}
+
+
+REGRA DE DESATIVAÇÃO:
+- Use action="deactivate" SOMENTE quando evidência episódica posterior
+  demonstrar claramente que uma memória semântica de estado atual,
+  problema pendente ou situação temporária ficou obsoleta.
+- deactivate exige target_memory_id de uma memória [M#] fornecida.
+- NÃO use deactivate apenas porque surgiu informação complementar.
+- NÃO use deactivate por contradição ambígua ou mudança incerta.
+- NÃO desative fatos históricos apenas porque já terminaram.
+- NÃO transforme "foi resolvido agora" em "nunca acontecerá novamente".
+- A memória alvo deve realmente deixar de representar o estado atual.
+- Em deactivate, preserve related_episode_ids que provam a obsolescência.
+

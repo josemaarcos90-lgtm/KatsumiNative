@@ -1,0 +1,90 @@
+Godot 4.7.2.stable.official.ed1daf0bf / Linux headless
+63 verificações aprovadas; 0 falhas.
+Banco inicial idêntico ao anexo. Nenhuma chamada à API real.
+
+Núcleo SQLite
+PASS SQLite real / copy and open
+PASS backup before mutation
+PASS recall excludes current question
+PASS penultimate recall
+PASS assistant recall
+PASS non-positional question is not intercepted
+PASS recall retention
+PASS temporary state and cause
+PASS user state does not capture commands to Natsuki
+PASS temporal qualifier linkage
+PASS semantic insert
+PASS weak inference cannot replace declaration
+PASS explicit correction updates stable key
+PASS semantic retrieval
+PASS invalid analysis writes nothing
+PASS transactional emotional application
+PASS emotion delta clamp
+PASS idempotent analysis
+PASS causal event persisted
+PASS no phantom emotion at saturation
+PASS hypothetical capability is not pending
+PASS concrete pending task
+PASS resolution limited to supplied IDs
+PASS pending resolution and episode
+PASS temporary state blocked from semantic storage
+PASS time-based emotion decay
+PASS personality needs repeated evidence
+PASS personality gradual step
+PASS user exposure does not create Natsuki preference
+PASS self-expression evolves own interest
+PASS thought separate from fact memory
+PASS social play router
+PASS serious request ends play
+PASS greeting does not hide durable fact
+PASS casual greeting skips analyzer
+PASS habit, personality, interest pipeline no SQL errors
+PASS reject invented provenance IDs
+PASS consolidation with real evidence
+PASS consolidation provenance persisted
+PASS reviewed group cannot apply twice
+PASS foreign key integrity
+PASS SQLite integrity after writes
+PASS state survives reopening
+RESULT 43 passed; 0 failed
+
+Conversa integrada simulada
+PASS service initializes SQLite
+PASS casual conversation single API call
+PASS user and assistant persisted once
+PASS exact recall completely offline
+PASS full analysis then chat
+PASS new memory included in same turn
+PASS current user message not duplicated in prompt
+PASS network failure releases busy state
+PASS failed analysis persisted in queue
+PASS queue can retry without hanging UI
+PASS queue retry completed
+PASS concurrent request rejected
+PASS integration preserves FK integrity
+RESULT 13 passed; 0 failed
+
+Transporte HTTP local
+PASS real HTTPRequest parses response
+PASS actual envelope token accounting
+PASS HTTP 401 handled
+PASS malformed envelope rejected
+PASS HTTP 429 retries once
+PASS timeout returns failure
+PASS strict schema rejection uses JSON fallback
+RESULT 7 passed; 0 failed
+
+Atualização de voz: 12 verificações adicionais aprovadas.
+PASS happy tag matches Python
+PASS sad tag matches Python
+PASS neutral text unchanged
+PASS missing Fish key reported
+PASS real MP3 decodes and playback starts
+PASS stop releases playback
+PASS Fish 401 shown clearly
+PASS JSON body rejected instead of audio
+PASS cancel wakes awaiting request without stale audio
+PASS voice request times out
+PASS disabled voice skips request
+RESULT 11 passed; 0 failed
+PASS HTTP payload and model match Python

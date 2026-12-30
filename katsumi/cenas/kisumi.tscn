@@ -1,0 +1,997 @@
+[gd_scene format=3 uid="uid://blk6xvoa7pp5h"]
+
+[ext_resource type="PackedScene" uid="uid://c6fu1g6hrplil" path="res://modelos/katsumi.vrm" id="1_6glpa"]
+[ext_resource type="Script" uid="uid://wtxx3yuacsno" path="res://addons/vrm/vrm_spring_bone.gd" id="2_6kb8a"]
+[ext_resource type="Script" uid="uid://cuq61wroqrluv" path="res://addons/vrm/vrm_collider_group.gd" id="3_q01cm"]
+[ext_resource type="Script" uid="uid://bq6i4nc1q2hc5" path="res://addons/vrm/vrm_collider.gd" id="4_k8k8x"]
+
+[sub_resource type="Resource" id="Resource_6rte8"]
+resource_name = "Bust"
+script = ExtResource("2_6kb8a")
+comment = "Bust"
+joint_nodes = PackedStringArray("J_Sec_L_Bust1", "J_Sec_L_Bust2", "J_Sec_L_Bust2_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009617507
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_8r4ar"]
+resource_name = "Bust"
+script = ExtResource("2_6kb8a")
+comment = "Bust"
+joint_nodes = PackedStringArray("J_Sec_R_Bust1", "J_Sec_R_Bust2", "J_Sec_R_Bust2_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009617507
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_ciyfn"]
+resource_name = "LeftUpperLeg"
+script = ExtResource("4_k8k8x")
+bone = "LeftUpperLeg"
+radius = 0.07244426
+
+[sub_resource type="Resource" id="Resource_e1g0n"]
+resource_name = "LeftUpperLeg"
+script = ExtResource("4_k8k8x")
+bone = "LeftUpperLeg"
+offset = Vector3(0, 0.107301325, -0.002245312)
+tail = Vector3(0, 0.107301325, -0.002245312)
+radius = 0.07244426
+
+[sub_resource type="Resource" id="Resource_xeid2"]
+resource_name = "LeftUpperLeg"
+script = ExtResource("4_k8k8x")
+bone = "LeftUpperLeg"
+offset = Vector3(0, 0.19671908, -0.0041164057)
+tail = Vector3(0, 0.19671908, -0.0041164057)
+radius = 0.07244426
+
+[sub_resource type="Resource" id="Resource_onk1a"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_ciyfn"), SubResource("Resource_e1g0n"), SubResource("Resource_xeid2")])
+
+[sub_resource type="Resource" id="Resource_eoxr2"]
+resource_name = "RightUpperLeg"
+script = ExtResource("4_k8k8x")
+bone = "RightUpperLeg"
+radius = 0.07244426
+
+[sub_resource type="Resource" id="Resource_y5gbg"]
+resource_name = "RightUpperLeg"
+script = ExtResource("4_k8k8x")
+bone = "RightUpperLeg"
+offset = Vector3(0, 0.107301325, -0.002245312)
+tail = Vector3(0, 0.107301325, -0.002245312)
+radius = 0.07244426
+
+[sub_resource type="Resource" id="Resource_nl8ix"]
+resource_name = "RightUpperLeg"
+script = ExtResource("4_k8k8x")
+bone = "RightUpperLeg"
+offset = Vector3(0, 0.19671908, -0.0041164057)
+tail = Vector3(0, 0.19671908, -0.0041164057)
+radius = 0.07244426
+
+[sub_resource type="Resource" id="Resource_6mixo"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_eoxr2"), SubResource("Resource_y5gbg"), SubResource("Resource_nl8ix")])
+
+[sub_resource type="Resource" id="Resource_i2cr6"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtBack1_01", "J_Sec_L_SkirtBack2_01", "J_Sec_L_SkirtBack2_end_01", "J_Sec_L_SkirtBack2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_hp38y"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtFront1_01", "J_Sec_L_SkirtFront2_01", "J_Sec_L_SkirtFront2_end_01", "J_Sec_L_SkirtFront2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_vlfry"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtSide1_01", "J_Sec_L_SkirtSide2_01", "J_Sec_L_SkirtSide2_end_01", "J_Sec_L_SkirtSide2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_66na5"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtBack1_01", "J_Sec_R_SkirtBack2_01", "J_Sec_R_SkirtBack2_end_01", "J_Sec_R_SkirtBack2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_kkgd1"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtFront1_01", "J_Sec_R_SkirtFront2_01", "J_Sec_R_SkirtFront2_end_01", "J_Sec_R_SkirtFront2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_l33oy"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtSide1_01", "J_Sec_R_SkirtSide2_01", "J_Sec_R_SkirtSide2_end_01", "J_Sec_R_SkirtSide2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_vem6g"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_L_LowerSleeve_01", "J_Sec_L_LowerSleeve_end_01", "J_Sec_L_LowerSleeve_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_sebqp"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_L_TipSleeve_01", "J_Sec_L_TipSleeve_end_01", "J_Sec_L_TipSleeve_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_l45wb"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_R_LowerSleeve_01", "J_Sec_R_LowerSleeve_end_01", "J_Sec_R_LowerSleeve_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_jhsac"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_R_TipSleeve_01", "J_Sec_R_TipSleeve_end_01", "J_Sec_R_TipSleeve_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_l2eoa"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtBack1_02", "J_Sec_L_SkirtBack2_02", "J_Sec_L_SkirtBack2_end_02", "J_Sec_L_SkirtBack2_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_3o2gq"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtFront1_02", "J_Sec_L_SkirtFront2_02", "J_Sec_L_SkirtFront2_end_02", "J_Sec_L_SkirtFront2_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_fd4vr"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtSide1_02", "J_Sec_L_SkirtSide2_02", "J_Sec_L_SkirtSide2_end_02", "J_Sec_L_SkirtSide2_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_afskq"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtBack1_02", "J_Sec_R_SkirtBack2_02", "J_Sec_R_SkirtBack2_end_02", "J_Sec_R_SkirtBack2_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_2ncnp"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtFront1_02", "J_Sec_R_SkirtFront2_02", "J_Sec_R_SkirtFront2_end_02", "J_Sec_R_SkirtFront2_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_00ort"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtSide1_02", "J_Sec_R_SkirtSide2_02", "J_Sec_R_SkirtSide2_end_02", "J_Sec_R_SkirtSide2_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_hn0ve"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_L_LowerSleeve_02", "J_Sec_L_LowerSleeve_end_02", "J_Sec_L_LowerSleeve_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_8io06"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_L_TipSleeve_02", "J_Sec_L_TipSleeve_end_02", "J_Sec_L_TipSleeve_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_4ti46"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_R_LowerSleeve_02", "J_Sec_R_LowerSleeve_end_02", "J_Sec_R_LowerSleeve_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_fm0c5"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_R_TipSleeve_02", "J_Sec_R_TipSleeve_end_02", "J_Sec_R_TipSleeve_end_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_x62rq"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtBack1_03", "J_Sec_L_SkirtBack2_03", "J_Sec_L_SkirtBack2_end_03", "J_Sec_L_SkirtBack2_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_clq7i"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtFront1_03", "J_Sec_L_SkirtFront2_03", "J_Sec_L_SkirtFront2_end_03", "J_Sec_L_SkirtFront2_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_wxqbj"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_L_SkirtSide1_03", "J_Sec_L_SkirtSide2_03", "J_Sec_L_SkirtSide2_end_03", "J_Sec_L_SkirtSide2_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_k4dpv"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtBack1_03", "J_Sec_R_SkirtBack2_03", "J_Sec_R_SkirtBack2_end_03", "J_Sec_R_SkirtBack2_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_a0vs7"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtFront1_03", "J_Sec_R_SkirtFront2_03", "J_Sec_R_SkirtFront2_end_03", "J_Sec_R_SkirtFront2_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_rlqdr"]
+resource_name = "Skirt"
+script = ExtResource("2_6kb8a")
+comment = "Skirt"
+joint_nodes = PackedStringArray("J_Sec_R_SkirtSide1_03", "J_Sec_R_SkirtSide2_03", "J_Sec_R_SkirtSide2_end_03", "J_Sec_R_SkirtSide2_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.009542251
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo")])
+stiffness_force = PackedFloat64Array(0.5, 0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_es4jv"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_L_LowerSleeve_03", "J_Sec_L_LowerSleeve_end_03", "J_Sec_L_LowerSleeve_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_omyff"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_L_TipSleeve_03", "J_Sec_L_TipSleeve_end_03", "J_Sec_L_TipSleeve_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_4e4ar"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_R_LowerSleeve_03", "J_Sec_R_LowerSleeve_end_03", "J_Sec_R_LowerSleeve_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_mn8m5"]
+resource_name = "Sleeve"
+script = ExtResource("2_6kb8a")
+comment = "Sleeve"
+joint_nodes = PackedStringArray("J_Sec_R_TipSleeve_03", "J_Sec_R_TipSleeve_end_03", "J_Sec_R_TipSleeve_end_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.008867309
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.5, 0.5, 1)
+drag_force = PackedFloat64Array(0.1, 0.1, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_0e5vm"]
+resource_name = "TopsUpperArm"
+script = ExtResource("2_6kb8a")
+comment = "TopsUpperArm"
+joint_nodes = PackedStringArray("J_Sec_L_CoatSkirtBack_01", "J_Sec_L_CoatSkirtBack_end_01", "J_Sec_L_CoatSkirtBack_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.0133992853
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0, 0, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_723so"]
+resource_name = "TopsUpperArm"
+script = ExtResource("2_6kb8a")
+comment = "TopsUpperArm"
+joint_nodes = PackedStringArray("J_Sec_L_CoatSkirtFront_01", "J_Sec_L_CoatSkirtFront_end_01", "J_Sec_L_CoatSkirtFront_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.0133992853
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0, 0, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_fiugb"]
+resource_name = "TopsUpperArm"
+script = ExtResource("2_6kb8a")
+comment = "TopsUpperArm"
+joint_nodes = PackedStringArray("J_Sec_L_CoatSkirtSide1_01", "J_Sec_L_CoatSkirtSide2_01", "J_Sec_L_CoatSkirtSide2_end_01", "J_Sec_L_CoatSkirtSide2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.0133992853
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0, 0, 0, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_iikk2"]
+resource_name = "TopsUpperArm"
+script = ExtResource("2_6kb8a")
+comment = "TopsUpperArm"
+joint_nodes = PackedStringArray("J_Sec_R_CoatSkirtBack_01", "J_Sec_R_CoatSkirtBack_end_01", "J_Sec_R_CoatSkirtBack_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.0133992853
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0, 0, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_yphwl"]
+resource_name = "TopsUpperArm"
+script = ExtResource("2_6kb8a")
+comment = "TopsUpperArm"
+joint_nodes = PackedStringArray("J_Sec_R_CoatSkirtFront_01", "J_Sec_R_CoatSkirtFront_end_01", "J_Sec_R_CoatSkirtFront_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.0133992853
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0, 0, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_wjrfe"]
+resource_name = "TopsUpperArm"
+script = ExtResource("2_6kb8a")
+comment = "TopsUpperArm"
+joint_nodes = PackedStringArray("J_Sec_R_CoatSkirtSide1_01", "J_Sec_R_CoatSkirtSide2_01", "J_Sec_R_CoatSkirtSide2_end_01", "J_Sec_R_CoatSkirtSide2_end_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.0133992853
+gravity_scale = 0.0
+stiffness_force = PackedFloat64Array(0.75, 0.75, 0.75, 1)
+drag_force = PackedFloat64Array(0, 0, 0, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_lthj8"]
+resource_name = "Head"
+script = ExtResource("4_k8k8x")
+bone = "Head"
+offset = Vector3(-1.0703941e-08, 0.09657868, -0.012843422)
+tail = Vector3(-1.0703941e-08, 0.09657868, -0.012843422)
+radius = 0.09643424
+
+[sub_resource type="Resource" id="Resource_br7bp"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_lthj8")])
+
+[sub_resource type="Resource" id="Resource_0u7gj"]
+resource_name = "LeftUpperArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftUpperArm"
+offset = Vector3(-4.0480005e-10, 1.4895448e-20, 0.008943736)
+tail = Vector3(-4.0480005e-10, 1.4895448e-20, 0.008943736)
+radius = 0.04471869
+
+[sub_resource type="Resource" id="Resource_54aws"]
+resource_name = "LeftUpperArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftUpperArm"
+offset = Vector3(-3.4570935e-10, 0.06707804, 0.0089437375)
+tail = Vector3(-3.4570935e-10, 0.06707804, 0.0089437375)
+radius = 0.04471869
+
+[sub_resource type="Resource" id="Resource_nkulc"]
+resource_name = "LeftUpperArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftUpperArm"
+offset = Vector3(-2.8661862e-10, 0.13415608, 0.008943739)
+tail = Vector3(-2.8661862e-10, 0.13415608, 0.008943739)
+radius = 0.04471869
+
+[sub_resource type="Resource" id="Resource_1if2t"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_0u7gj"), SubResource("Resource_54aws"), SubResource("Resource_nkulc")])
+
+[sub_resource type="Resource" id="Resource_gcapu"]
+resource_name = "RightUpperArm"
+script = ExtResource("4_k8k8x")
+bone = "RightUpperArm"
+offset = Vector3(4.0480005e-10, 1.4895448e-20, 0.008943736)
+tail = Vector3(4.0480005e-10, 1.4895448e-20, 0.008943736)
+radius = 0.04471869
+
+[sub_resource type="Resource" id="Resource_kohqk"]
+resource_name = "RightUpperArm"
+script = ExtResource("4_k8k8x")
+bone = "RightUpperArm"
+offset = Vector3(3.4570935e-10, 0.06707804, 0.0089437375)
+tail = Vector3(3.4570935e-10, 0.06707804, 0.0089437375)
+radius = 0.04471869
+
+[sub_resource type="Resource" id="Resource_e8mmh"]
+resource_name = "RightUpperArm"
+script = ExtResource("4_k8k8x")
+bone = "RightUpperArm"
+offset = Vector3(2.8661862e-10, 0.13415608, 0.008943739)
+tail = Vector3(2.8661862e-10, 0.13415608, 0.008943739)
+radius = 0.04471869
+
+[sub_resource type="Resource" id="Resource_lxs8k"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_gcapu"), SubResource("Resource_kohqk"), SubResource("Resource_e8mmh")])
+
+[sub_resource type="Resource" id="Resource_rht3m"]
+resource_name = "LeftLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftLowerArm"
+radius = 0.0268312134
+
+[sub_resource type="Resource" id="Resource_0cb7n"]
+resource_name = "LeftLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftLowerArm"
+offset = Vector3(9.995407e-10, 0.04471869, -8.728668e-11)
+tail = Vector3(9.995407e-10, 0.04471869, -8.728668e-11)
+radius = 0.03130308
+
+[sub_resource type="Resource" id="Resource_u3wmp"]
+resource_name = "LeftLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftLowerArm"
+offset = Vector3(1.9990813e-09, 0.08943738, -1.7457336e-10)
+tail = Vector3(1.9990813e-09, 0.08943738, -1.7457336e-10)
+radius = 0.0268312134
+
+[sub_resource type="Resource" id="Resource_74anu"]
+resource_name = "LeftLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "LeftLowerArm"
+offset = Vector3(2.998622e-09, 0.13415608, -2.6186006e-10)
+tail = Vector3(2.998622e-09, 0.13415608, -2.6186006e-10)
+radius = 0.0268312134
+
+[sub_resource type="Resource" id="Resource_6njxs"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_rht3m"), SubResource("Resource_0cb7n"), SubResource("Resource_u3wmp"), SubResource("Resource_74anu")])
+
+[sub_resource type="Resource" id="Resource_h50n8"]
+resource_name = "RightLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "RightLowerArm"
+radius = 0.0268312134
+
+[sub_resource type="Resource" id="Resource_nigip"]
+resource_name = "RightLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "RightLowerArm"
+offset = Vector3(-9.995407e-10, 0.04471869, -8.728668e-11)
+tail = Vector3(-9.995407e-10, 0.04471869, -8.728668e-11)
+radius = 0.03130308
+
+[sub_resource type="Resource" id="Resource_y5ts7"]
+resource_name = "RightLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "RightLowerArm"
+offset = Vector3(-1.9990813e-09, 0.08943738, -1.7457336e-10)
+tail = Vector3(-1.9990813e-09, 0.08943738, -1.7457336e-10)
+radius = 0.0268312134
+
+[sub_resource type="Resource" id="Resource_17g22"]
+resource_name = "RightLowerArm"
+script = ExtResource("4_k8k8x")
+bone = "RightLowerArm"
+offset = Vector3(-2.998622e-09, 0.13415608, -2.6186006e-10)
+tail = Vector3(-2.998622e-09, 0.13415608, -2.6186006e-10)
+radius = 0.0268312134
+
+[sub_resource type="Resource" id="Resource_bomk1"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_h50n8"), SubResource("Resource_nigip"), SubResource("Resource_y5ts7"), SubResource("Resource_17g22")])
+
+[sub_resource type="Resource" id="Resource_vsjh3"]
+resource_name = "LeftHand"
+script = ExtResource("4_k8k8x")
+bone = "LeftHand"
+offset = Vector3(3.401134e-11, 0.01742468, 3.8947198e-10)
+tail = Vector3(3.401134e-11, 0.01742468, 3.8947198e-10)
+radius = 0.0261370186
+
+[sub_resource type="Resource" id="Resource_enm82"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_vsjh3")])
+
+[sub_resource type="Resource" id="Resource_4fudh"]
+resource_name = "RightHand"
+script = ExtResource("4_k8k8x")
+bone = "RightHand"
+offset = Vector3(-3.401134e-11, 0.01742468, 3.8947198e-10)
+tail = Vector3(-3.401134e-11, 0.01742468, 3.8947198e-10)
+radius = 0.0261370186
+
+[sub_resource type="Resource" id="Resource_rbvlh"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_4fudh")])
+
+[sub_resource type="Resource" id="Resource_ljirs"]
+resource_name = "UpperChest"
+script = ExtResource("4_k8k8x")
+bone = "UpperChest"
+offset = Vector3(0, 0.0029673572, 0.0084371315)
+tail = Vector3(0, 0.0029673572, 0.0084371315)
+radius = 0.0894373655
+
+[sub_resource type="Resource" id="Resource_mi5fs"]
+resource_name = "UpperChest"
+script = ExtResource("4_k8k8x")
+bone = "UpperChest"
+offset = Vector3(0.044718683, 0.051873993, -0.027724952)
+tail = Vector3(0.044718683, 0.051873993, -0.027724952)
+radius = 0.0626061559
+
+[sub_resource type="Resource" id="Resource_4762q"]
+resource_name = "UpperChest"
+script = ExtResource("4_k8k8x")
+bone = "UpperChest"
+offset = Vector3(-0.044718683, 0.051873993, -0.027724952)
+tail = Vector3(-0.044718683, 0.051873993, -0.027724952)
+radius = 0.0626061559
+
+[sub_resource type="Resource" id="Resource_j2v02"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_ljirs"), SubResource("Resource_mi5fs"), SubResource("Resource_4762q")])
+
+[sub_resource type="Resource" id="Resource_8egax"]
+resource_name = "Spine"
+script = ExtResource("4_k8k8x")
+bone = "Spine"
+radius = 0.107324839
+
+[sub_resource type="Resource" id="Resource_awxpg"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_8egax")])
+
+[sub_resource type="Resource" id="Resource_b7wtt"]
+resource_name = "Neck"
+script = ExtResource("4_k8k8x")
+bone = "Neck"
+offset = Vector3(0, 0.025253246, 0.014743499)
+tail = Vector3(0, 0.025253246, 0.014743499)
+radius = 0.04471868
+
+[sub_resource type="Resource" id="Resource_lcwav"]
+script = ExtResource("3_q01cm")
+colliders = Array[ExtResource("4_k8k8x")]([SubResource("Resource_b7wtt")])
+
+[sub_resource type="Resource" id="Resource_17n26"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_01", "J_Sec_Hair2_01", "J_Sec_Hair3_01", "J_Sec_Hair3_01_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00641182624
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.801511645, 0.801511645, 0.801511645, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_cgc5u"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_02", "J_Sec_Hair2_02", "J_Sec_Hair3_02", "J_Sec_Hair3_02_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.000908659131
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.8195027, 0.8195027, 0.8195027, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_ropgl"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_03", "J_Sec_Hair2_03", "J_Sec_Hair3_03", "J_Sec_Hair3_03_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00781016843
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.8041667, 0.8041667, 0.8041667, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_01gum"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_04", "J_Sec_Hair2_04", "J_Sec_Hair3_04", "J_Sec_Hair3_04_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00780946342
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.816666663, 0.816666663, 0.816666663, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_3kt15"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_05", "J_Sec_Hair2_05", "J_Sec_Hair3_05", "J_Sec_Hair3_05_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00780725852
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.5416667, 0.5416667, 0.5416667, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_j646g"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_06", "J_Sec_Hair2_06", "J_Sec_Hair3_06", "J_Sec_Hair3_06_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.007807445
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.5416667, 0.5416667, 0.5416667, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_idlk6"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_07", "J_Sec_Hair2_07", "J_Sec_Hair2_07_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00780688552
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.6, 0.6, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_khd8o"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_09", "J_Sec_Hair2_09", "J_Sec_Hair2_09_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.007806881
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.6, 0.6, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_ut66d"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_08", "J_Sec_Hair2_08", "J_Sec_Hair3_08", "J_Sec_Hair4_08", "J_Sec_Hair5_08", "J_Sec_Hair5_08_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.007810148
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.4, 0.4, 0.4, 0.4, 0.4, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_8uk8l"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_10", "J_Sec_Hair2_10", "J_Sec_Hair3_10", "J_Sec_Hair3_10_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.007809913
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.4, 0.4, 0.4, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_emwy5"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_11", "J_Sec_Hair2_11", "J_Sec_Hair3_11", "J_Sec_Hair3_11_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00780990859
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.4, 0.4, 0.4, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_gpmdc"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_12", "J_Sec_Hair2_12", "J_Sec_Hair2_12_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.00777166663
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.4, 0.4, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="Resource" id="Resource_hxgcv"]
+resource_name = "Hair"
+script = ExtResource("2_6kb8a")
+comment = "Hair"
+joint_nodes = PackedStringArray("J_Sec_Hair1_13", "J_Sec_Hair2_13", "J_Sec_Hair2_13_end")
+drag_force_scale = 0.5
+hit_radius_scale = 0.007771666
+gravity_scale = 0.0
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+stiffness_force = PackedFloat64Array(0.4, 0.4, 1)
+drag_force = PackedFloat64Array(0.8, 0.8, 1)
+hit_radius = PackedFloat64Array(1, 1, 0)
+center_bone = "Root_"
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6glpa"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_6kb8a"]
+sky_material = SubResource("ProceduralSkyMaterial_6glpa")
+
+[sub_resource type="Environment" id="Environment_q01cm"]
+background_mode = 2
+sky = SubResource("Sky_6kb8a")
+
+[node name="そら" unique_id=32589382 instance=ExtResource("1_6glpa")]
+update_in_editor = true
+spring_bones = Array[ExtResource("2_6kb8a")]([SubResource("Resource_6rte8"), SubResource("Resource_8r4ar"), SubResource("Resource_i2cr6"), SubResource("Resource_hp38y"), SubResource("Resource_vlfry"), SubResource("Resource_66na5"), SubResource("Resource_kkgd1"), SubResource("Resource_l33oy"), SubResource("Resource_vem6g"), SubResource("Resource_sebqp"), SubResource("Resource_l45wb"), SubResource("Resource_jhsac"), SubResource("Resource_l2eoa"), SubResource("Resource_3o2gq"), SubResource("Resource_fd4vr"), SubResource("Resource_afskq"), SubResource("Resource_2ncnp"), SubResource("Resource_00ort"), SubResource("Resource_hn0ve"), SubResource("Resource_8io06"), SubResource("Resource_4ti46"), SubResource("Resource_fm0c5"), SubResource("Resource_x62rq"), SubResource("Resource_clq7i"), SubResource("Resource_wxqbj"), SubResource("Resource_k4dpv"), SubResource("Resource_a0vs7"), SubResource("Resource_rlqdr"), SubResource("Resource_es4jv"), SubResource("Resource_omyff"), SubResource("Resource_4e4ar"), SubResource("Resource_mn8m5"), SubResource("Resource_0e5vm"), SubResource("Resource_723so"), SubResource("Resource_fiugb"), SubResource("Resource_iikk2"), SubResource("Resource_yphwl"), SubResource("Resource_wjrfe"), SubResource("Resource_17n26"), SubResource("Resource_cgc5u"), SubResource("Resource_ropgl"), SubResource("Resource_01gum"), SubResource("Resource_3kt15"), SubResource("Resource_j646g"), SubResource("Resource_idlk6"), SubResource("Resource_khd8o"), SubResource("Resource_ut66d"), SubResource("Resource_8uk8l"), SubResource("Resource_emwy5"), SubResource("Resource_gpmdc"), SubResource("Resource_hxgcv")])
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo"), SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+collider_library = Array[ExtResource("4_k8k8x")]([SubResource("Resource_ciyfn"), SubResource("Resource_e1g0n"), SubResource("Resource_xeid2"), SubResource("Resource_eoxr2"), SubResource("Resource_y5gbg"), SubResource("Resource_nl8ix"), SubResource("Resource_lthj8"), SubResource("Resource_0u7gj"), SubResource("Resource_54aws"), SubResource("Resource_nkulc"), SubResource("Resource_gcapu"), SubResource("Resource_kohqk"), SubResource("Resource_e8mmh"), SubResource("Resource_rht3m"), SubResource("Resource_0cb7n"), SubResource("Resource_u3wmp"), SubResource("Resource_74anu"), SubResource("Resource_h50n8"), SubResource("Resource_nigip"), SubResource("Resource_y5ts7"), SubResource("Resource_17g22"), SubResource("Resource_vsjh3"), SubResource("Resource_4fudh"), SubResource("Resource_ljirs"), SubResource("Resource_mi5fs"), SubResource("Resource_4762q"), SubResource("Resource_8egax"), SubResource("Resource_b7wtt")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=1377871275]
+environment = SubResource("Environment_q01cm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="1" unique_id=1830534528]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Head" parent="GeneralSkeleton" parent_id_path=PackedInt32Array(842818146) index="3" unique_id=648040419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.617229e-10, 1.2816064, -0.0231211)
+
+[node name="secondary" parent="." index="4" unique_id=251327575]
+update_in_editor = true
+collider_groups = Array[ExtResource("3_q01cm")]([SubResource("Resource_onk1a"), SubResource("Resource_6mixo"), SubResource("Resource_br7bp"), SubResource("Resource_1if2t"), SubResource("Resource_lxs8k"), SubResource("Resource_6njxs"), SubResource("Resource_bomk1"), SubResource("Resource_enm82"), SubResource("Resource_rbvlh"), SubResource("Resource_j2v02"), SubResource("Resource_awxpg"), SubResource("Resource_lcwav")])
+collider_library = Array[ExtResource("4_k8k8x")]([SubResource("Resource_ciyfn"), SubResource("Resource_e1g0n"), SubResource("Resource_xeid2"), SubResource("Resource_eoxr2"), SubResource("Resource_y5gbg"), SubResource("Resource_nl8ix"), SubResource("Resource_lthj8"), SubResource("Resource_0u7gj"), SubResource("Resource_54aws"), SubResource("Resource_nkulc"), SubResource("Resource_gcapu"), SubResource("Resource_kohqk"), SubResource("Resource_e8mmh"), SubResource("Resource_rht3m"), SubResource("Resource_0cb7n"), SubResource("Resource_u3wmp"), SubResource("Resource_74anu"), SubResource("Resource_h50n8"), SubResource("Resource_nigip"), SubResource("Resource_y5ts7"), SubResource("Resource_17g22"), SubResource("Resource_vsjh3"), SubResource("Resource_4fudh"), SubResource("Resource_ljirs"), SubResource("Resource_mi5fs"), SubResource("Resource_4762q"), SubResource("Resource_8egax"), SubResource("Resource_b7wtt")])
+
+[node name="Camera3D" type="Camera3D" parent="." index="5" unique_id=353625723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2408826, 0.59863317)

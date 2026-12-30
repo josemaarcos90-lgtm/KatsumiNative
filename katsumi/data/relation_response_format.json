@@ -1,0 +1,35 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "natsuki_memory_relation",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "enum": [
+            "duplicate",
+            "complementary",
+            "supersedes_a",
+            "supersedes_b",
+            "contradiction",
+            "independent"
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation",
+        "confidence",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+*.zip filter=lfs diff=lfs merge=lfs -text
+katsumi/addons/ggml-tiny.bin filter=lfs diff=lfs merge=lfs -text
+katsumi/kasumi.tscn filter=lfs diff=lfs merge=lfs -text
+katsumi/stt/models/sherpa-onnx-whisper-tiny/tiny-decoder.int8.onnx filter=lfs diff=lfs merge=lfs -text
+katsumi/kasumi_avatar.tscn filter=lfs diff=lfs merge=lfs -text
+addons/ggml-tiny.bin filter=lfs diff=lfs merge=lfs -text

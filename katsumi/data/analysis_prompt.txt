@@ -1,0 +1,78 @@
+
+Analise a mensagem atual para MEMÓRIA e EMOÇÃO da Natsuki.
+
+CONTEXTO RECENTE (use apenas para entender referências):
+{contexto_texto}
+
+MENSAGEM ATUAL:
+{texto_usuario}
+
+ESTADO ATUAL:
+{estado}
+
+PENDÊNCIAS EXISTENTES:
+{pendencias}
+
+RESOLUÇÃO DE PENDÊNCIAS:
+- Analise se a MENSAGEM ATUAL resolve claramente uma pendência existente.
+- Só use IDs [E#] presentes em PENDÊNCIAS EXISTENTES.
+- Não resolva por suposição, semelhança vaga ou mudança de assunto.
+- resolved=true somente quando a mensagem atual indicar claramente que
+  aquela situação terminou, foi concluída, corrigida ou solucionada.
+- Compare o assunto/objeto da mensagem com cada pendência.
+- Não é necessário repetir exatamente as mesmas palavras.
+- Quando houver ambiguidade, use resolved=false.
+- episode_id deve ser null quando resolved=false.
+- resolution_summary deve ser null quando não houver resolução.
+- confidence mede a certeza da ligação entre a mensagem e a pendência.
+
+MEMÓRIA:
+- Extraia fatos somente da MENSAGEM ATUAL de Marcos.
+- Pergunta não afirma fato nem posse.
+- gostar/amar = preferência; favorito só se explícito.
+- querer = desejo; possuir só se explícito.
+- Não invente, complete ou memorize conversa banal.
+- Preserve detalhes e relações causais. Se Marcos disser X porque Y, não reduza isso apenas a Y.
+- Para causa estável de uma preferência, use uma memória relacional explícita (ex.: preference_cause_cars).
+- Estados explicitamente temporários do usuário (hoje/agora/ontem, cansaço, sono etc.) NÃO viram memória semântica permanente.
+- Previsões temporárias como "amanhã provavelmente estarei normal" NÃO são goal.
+- Uma frase que limita um estado anterior ("isso é só hoje", "não significa que eu sou...") é qualificador contextual, não novo traço.
+- Fatos diferentes podem ser separados.
+- Declaração: source="declared", confidence 0.90-1.00.
+- Inferência: source="inferred", confidence <=0.65.
+- Natsuki: origem/passado -> natsuki_history; futuro -> natsuki_plan.
+- Carros: favorite_car, liked_car_<modelo>, wanted_car_<modelo>, owned_car_<modelo>.
+- Jogos favoritos: favorite_game_<nome>.
+- Favorito singular reutiliza a mesma memory_key.
+- Categorias: identity, preference, favorite, dislike, hobby, routine,
+  project, goal, person, experience, interest, relationship,
+  natsuki_history, natsuki_plan, other.
+- Se remember=false, use content="", category="other", memory_key=null,
+  source="declared", confidence=0 e importance=0.
+
+EMOÇÃO:
+- Avalie o efeito plausível da MENSAGEM ATUAL sobre Natsuki.
+- Não invente causa, intenção ou acontecimento.
+- Neutro pode gerar nenhuma mudança.
+- Cada mudança precisa de causa específica; evite pacotes genéricos.
+- Mudanças normais são pequenas.
+- security, trust, attachment e social_confidence mudam muito lentamente.
+- Crítica não implica automaticamente irritação.
+- Elogio não implica automaticamente vínculo/confiança.
+- Os eixos ativos são valence e irritation (independentes).
+- valence positivo aproxima o humor de feliz; negativo aproxima de triste; perto de zero é neutro.
+- Não invente causas emocionais.
+- Irritação não implica tristeza. Não altere dimensões sem causa.
+- Para cada dimensão emocional sem mudança, retorne null.
+
+PENDÊNCIA:
+- pending é independente da emoção.
+- pending=true quando a mensagem atual deixa algo concreto ainda sem
+  resolução e que vale lembrar depois: problema, promessa, tarefa,
+  conflito, espera ou situação em aberto.
+- pending=false quando não existe algo em aberto.
+- Um evento pode ter pending=true mesmo com emotion.event=false.
+- Não marque pending apenas porque houve impacto emocional.
+- Descrever uma capacidade hipotética ou ideia ("poderia tocar na tela", "seria capaz de abrir apps") NÃO é pendência sem tarefa/problema/promessa concreta em aberto.
+
+Retorne os campos exigidos pelo schema exatamente com esses significados.

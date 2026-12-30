@@ -1,0 +1,13 @@
+CORREÇÕES VRM — 26/09/2026
+
+- Quatro callbacks GLTF corrigidos com retorno OK e tipo Error.
+- Plugins VRM e MToon movidos diretamente para addons; configuração atualizada.
+- Duas cópias idênticas da distribuição removidas. Documentação e exemplos preservados em vrm_distribution, ignorada pelo editor.
+- Removida de kasumi.tscn a skin local com 206 vínculos vazios. O rosto herda a skin original do VRM. Malhas, script facial e câmera preservados.
+- Cache .godot excluído para nova importação.
+
+VALIDAÇÃO: conferência estática de retornos, referências dos addons e classes globais. Skin original do rosto com 206 juntas válidas e accessor de matrizes inversas. Scripts, dados, testes e modelos preservados byte a byte.
+Godot não está disponível neste ambiente. Importação, aparência e execução no Android ainda precisam de teste.
+Referência: https://docs.godotengine.org/en/4.3/classes/class_gltfdocumentextension.html
+
+ABRIR: extraia em uma pasta nova, sem misturar com a anterior. Importe natsuki/project.godot. Aguarde a importação, abra kasumi.tscn e execute a cena atual. A cena principal continua sendo cenas/control.tscn.

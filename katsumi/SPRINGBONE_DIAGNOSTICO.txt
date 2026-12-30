@@ -1,0 +1,51 @@
+KASUMI — SPRINGBONE ORIGINAL — 26/09/2026
+
+CAUSA REPRODUZIDA
+Godot 4.7.2.stable.official.ed1daf0bf, Linux headless.
+Antes: kasumi.tscn instanciava sem secondary e sem script VRM no nó raiz. Os scripts GLTFDocumentExtension VRM não tinham @tool. Durante a importação no editor seus callbacks GDScript não construíam o runtime. Compilar sem erro não significava executar esses callbacks.
+Depois de @tool e nova importação: secondary presente, 51 recursos spring, 51 runtimes, 133 segmentos, nenhuma junta ausente. Nenhuma física alternativa adicionada.
+
+FLUXO CONFIRMADO
+plugin.gd registra VRMC_vrm e VRMC_springBone. VRMC_springBone._import_preflight lê a extensão e inclui juntas na skin auxiliar. _import_post chama _parse_secondary_node, cria secondary, atribui vrm_secondary.gd, skeleton e spring_bones. Esses nós são herdados por kasumi.tscn do VRM importado, não precisam ser duplicados no texto da cena.
+VRMSecondary._ready cria os estados e VRM_internal_skeleton_modifier. O sinal modification_processed chama do_process/tick_spring_bones. O solver original aplica as rotações. Esse caminho funcionou na 4.7.2; não houve motivo para substituí-lo.
+Os return OK anteriores corrigiram compilação, mas não habilitaram execução no editor.
+
+ALTERAÇÕES
+- addons/vrm/1.0/VRMC_materials_hdr_emissiveMultiplier.gd
+- addons/vrm/1.0/VRMC_materials_mtoon.gd
+- addons/vrm/1.0/VRMC_springBone.gd
+- addons/vrm/1.0/VRMC_vrm.gd
+- addons/vrm/1.0/VRMC_vrm_animation.gd
+- addons/vrm/vrm_extension.gd
+- addons/vrm/vrm_secondary.gd
+- addons/vrm/vrm_spring_bone.gd
+- kasumi.tscn
+- tests/kasumi_spring_check.gd e .tscn: diagnóstico isolado; só anima Head, mede o solver original e permite alternar simulação.
+
+DETALHES DAS FUNÇÕES
+- @tool em vrm_extension.gd e extensões 1.0 VRMC_vrm, VRMC_springBone, VRMC_materials_mtoon, VRMC_materials_hdr_emissiveMultiplier e VRMC_vrm_animation. VRMC_node_constraint já tinha @tool.
+- VRMC_springBone._parse_secondary_node: stiffness corrigido (antes stiffiness); atribui os arrays normalizados devolvidos por _adjust_magnitude.
+- _adjust_magnitude: agora retorna PackedFloat64Array. Arrays compactados têm semântica de valor; modificar o parâmetro local não normalizava os arrays do recurso. Validamos os valores efetivos contra o JSON original.
+- VRMSecondary._ready: limpa springs_centers antes de reconstruir. Evita acumulação de índices numa reinicialização.
+- SpringBoneRuntimeState.create_vertlet: usa bone_idx, não posição id da chain, ao obter a pose inicial.
+- SpringBoneRuntimeState.update: compara quantidade de segmentos com juntas menos um, conforme setup.
+- kasumi.tscn: somente duas referências de pai Skeleton3D -> GeneralSkeleton, nome produzido pela importação VRM completa. Todo o restante da cena é idêntico ao ZIP anterior: malhas, blendshapes, câmera e correção da skin. face.gd é idêntico.
+
+TESTES
+- Importação completa: sem erros de script/runtime.
+- 184 referências de juntas correspondem ao VRM; 736 parâmetros efetivos (rigidez, arrasto, raio e gravidade) iguais aos originais.
+- Face/Body: todos os nomes de bind da skin resolvidos no esqueleto.
+- Blink: KASUMI FACE | BLINK OK | INDEX: 13.
+- Reinicialização: 51 índices de centro, sem acumulação.
+- Cena de diagnóstico: 51 chains, 133 segmentos, 0 ausentes, 120 callbacks observados; pico de rotação local do cabelo ~11,36 graus no teste de cabeça.
+Os testes foram headless no Linux, não validação visual ou de desempenho no Android.
+
+CELULAR
+1. Extraia em pasta nova e importe project.godot. O ZIP não contém .godot; aguarde a reimportação completa.
+2. Abra tests/kasumi_spring_check.tscn e execute A CENA ATUAL. Ela instancia a Kasumi e usa a câmera e blink existentes.
+3. Esperado: Chains 51 / Segmentos 133 / Ausentes 0, atualizações aumentando e pico do cabelo acima de zero. A cabeça move por 2 s e repousa por 3 s. Compare ligando/desligando o SpringBone pelo botão.
+4. Depois abra kasumi.tscn normalmente. O teste não alterou a cena principal do aplicativo.
+No editor, a simulação continua desativada por padrão: selecione a raiz VRM e ative Run in Editor > Update in Editor se quiser testar arrastando. Um modelo parado e sem força externa não precisa balançar.
+Todas as chains deste VRM têm center=Root. Movimentos compartilhados com o centro podem ser cancelados por definição; mover a cabeça em relação ao centro é um teste mais conclusivo que deslocar o modelo inteiro.
+
+API: https://docs.godotengine.org/en/4.7/classes/class_skeletonmodifier3d.html

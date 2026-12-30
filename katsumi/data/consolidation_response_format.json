@@ -1,0 +1,73 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "natsuki_semantic_consolidation",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "ignore",
+            "create",
+            "update",
+            "merge",
+            "deactivate"
+          ]
+        },
+        "target_memory_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "memory_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "importance": {
+          "type": "number"
+        },
+        "related_episode_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "target_memory_id",
+        "category",
+        "memory_key",
+        "content",
+        "confidence",
+        "importance",
+        "related_episode_ids",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cvi72mfklu6ts"]
+
+[ext_resource type="Script" uid="uid://d376et2d8ypx6" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cfp4u31tng6l4" path="res://kasumi_avatar.tscn" id="2_elkjp"]
+[ext_resource type="Script" uid="uid://dbun6qgdelttg" path="res://scripts/ram.gd" id="3_7h56w"]
+[ext_resource type="Script" uid="uid://b686t04b6swx2" path="res://scripts/audio_stream_player.gd" id="4_pi2o5"]
+[ext_resource type="Script" uid="uid://cc13dv8lcmkd" path="res://scripts/teste_katsumi_sherpa.gd" id="5_b3anw"]
+[ext_resource type="Script" uid="uid://bwi27n577p1ui" path="res://scripts/sherpa_debug.gd" id="6_e0kop"]
+
+[node name="Natsuki" type="Control" unique_id=608146106]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="kasumi3d" type="SubViewportContainer" parent="." unique_id=1136318885]
+z_index = 100
+layout_mode = 0
+offset_left = -2.0
+offset_top = 3.0
+offset_right = 2561.5293
+offset_bottom = 1438.2466
+scale = Vector2(0.446, 0.446)
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="kasumi3d" unique_id=725982133]
+transparent_bg = true
+handle_input_locally = false
+sdf_scale = 0
+size = Vector2i(2563, 1435)
+render_target_update_mode = 4
+
+[node name="KasumiAvatar" parent="kasumi3d/SubViewport" unique_id=722303348 instance=ExtResource("2_elkjp")]
+
+[node name="Label" type="Label" parent="." unique_id=1475647306]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.07
+anchor_bottom = 0.042000003
+offset_left = 392.0
+offset_top = 10.0
+offset_right = 655.36
+offset_bottom = 122.784
+theme_override_colors/font_color = Color(0.4949528, 0.4949528, 0.4949528, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+script = ExtResource("3_7h56w")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1695497748]
+script = ExtResource("4_pi2o5")
+
+[node name="Node" type="Node" parent="." unique_id=48017416]
+script = ExtResource("5_b3anw")
+
+[node name="SherpaDebug" type="Label" parent="." unique_id=2015230693]
+layout_mode = 0
+offset_right = 418.0
+offset_bottom = 271.0
+theme_override_colors/font_color = Color(5.8719515e-06, 0.7628554, 0.76367, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+script = ExtResource("6_e0kop")
